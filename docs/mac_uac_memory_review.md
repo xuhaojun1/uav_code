@@ -3,6 +3,11 @@
 2026-12-06 源码核查。两仓库已在研究暂存目录 clone，仅审查，没有安装其完整依赖、
 运行收费 benchmark 或将源码混入 UAV 引擎。
 
+实现更新：独立 [World Memory v1](world_memory_v1.md) 已落地原始证据/typed view 分层、
+来源 Evidence、显式 resolution、确定性编译与只读空间查询；不是照搬两仓库的 agent。
+自动规则 patch、视觉验收、SIS 非米制新 schema 仍未实现。
+总进度与后续方向见 [project_status.md](project_status.md)、[research_plan.md](research_plan.md)。
+
 | 仓库 | 固定 commit | 最相关作用 |
 | --- | --- | --- |
 | [MemoryasCode](https://github.com/zengaoting/MemoryasCode) | `4bdb341096c081f5025e77aa5da062c98a0e512b` | 带来源的事实函数、显式状态替换、受限检索程序 |
@@ -50,7 +55,11 @@ append-only 指已抽取记录不覆盖，不保证感知/抽取阶段无遗漏�
 不要照抄“不断全量重写前缀代码”的写入方式到长航拍视频。
 UaC 有 Apache-2.0 LICENSE，复制核心实现前仍需保留许可/NOTICE，第三方依赖许可另算。
 
-## 建议组合（尚未实现）
+## 建议组合（基础子集已实现，完整方向仍待推进）
+
+下面 1–3 的基础子集已在 v1 独立实现；相机历史/局部关系等完整能力仍缺。
+第 4 项已有观测/显式修正的引用、时间、revision 和状态检查，尚无自动小 patch 生成、
+视觉重投影验收或隔离 worker 的规则修补。不要把方案全文当成已完成能力。
 
 不是把三个仓库的模型串起来；三者负责不同层：
 

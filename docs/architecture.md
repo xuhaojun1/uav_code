@@ -1,6 +1,20 @@
 # 实现边界与架构
 
-## 已实现
+下文“已实现/四类记忆”主要描述旧 AirSim 导航 v0.1 路径，不是新 World Memory v1 的全部能力。
+当前项目有三套独立入口/协议；统一进度见 [project_status.md](project_status.md)。
+
+## 新增 World Memory v1（独立模块）
+
+`world_memory.py` 维护带来源的观测、scene-scoped 实体、因果/revision 快照、冲突/TTL 与显式 resolution；
+`world_code.py` 确定性导出 typed artifact 并执行受限查询；`world_replay.py` 重放冻结 RGB-D/2D 日志；
+`world_agent.py` 仅让模型提出只读查询，最多一次修复且无 fallback。
+
+它不修改旧动作栈，也尚未接入 SIS。当前新接口没有探索覆盖、主动导航、独立 camera_history、
+自动规则学习或视觉重投影验收。模型 query 不 exec/eval；只有逐字验证的可信编译 artifact
+会执行已验证内存字节。详见 [world_memory_v1.md](world_memory_v1.md)。
+参考来源与采用程度见 [repository_map.md](repository_map.md)。
+
+## 旧导航路径已实现
 
 - SQLite WAL 追加式证据日志；事件具有 observed_at、available_at、episode、seq。
 - 按时刻与版本重建因果快照：对象属性、位置、关键帧、轨迹都不使用未来事件。

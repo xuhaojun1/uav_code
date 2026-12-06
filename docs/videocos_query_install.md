@@ -1,5 +1,9 @@
 # VideoCoS：只装场景记忆查询，不装 H3
 
+项目更新：独立 [World Memory v1](world_memory_v1.md) 已完成，不依赖本文尚未下载成功的作者 demo。
+本页的 7 项官方测试和 10 项合成查询是 VideoCoS 查询运行时部署结果，不是 SIS/导航成绩。
+统一进度与参考仓库状态见 [project_status.md](project_status.md)、[repository_map.md](repository_map.md)。
+
 ## 已完成与边界（2026-12-06）
 
 gpu5114 已安装固定版本 VideoCoS 源码、Blender 4.5.14 LTS、独立 Python 3.11 环境、

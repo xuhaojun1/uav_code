@@ -4,6 +4,9 @@
 它与原有 SIS 查询协议、AirSim 飞行/动作校验相互独立，不改原有运行行为。
 不依赖 VideoCoS demo、H3、Blender、Docker 或大模型来完成基础回放。
 
+项目历史/进度、参考仓库和下一轮实验分别见 [project_status.md](project_status.md)、
+[repository_map.md](repository_map.md)、[research_plan.md](research_plan.md)。
+
 ## 现在真正实现了什么
 
 1. 原始观测追加写入 SQLite；同一 observation ID 重复提交是幂等操作，不能覆盖旧内容。

@@ -1,5 +1,8 @@
 # UAV-CodeMem v0.1
 
+项目交接入口：[当前进度](docs/project_status.md) · [参考仓库与实际使用方式](docs/repository_map.md) ·
+[下一轮研究计划](docs/research_plan.md)。更新于 2026-12-06；区分已实现、历史验证与待实施方向。
+
 无人机可执行时空记忆原型：追加式 SQLite 证据日志、严格因果快照、
 对象/自身运动/探索记忆、受限 Python 推理和独立动作校验。
 

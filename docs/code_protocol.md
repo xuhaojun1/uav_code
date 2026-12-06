@@ -1,5 +1,10 @@
 # SIS QA code protocol v2.2
 
+This contract is for SIS QA, not the separate World Memory v1 `ReturnEvidence` DSL.
+The 146-test count below is historical for this protocol-development version;
+the current project suite has 222 passing tests. See [project_status.md](project_status.md)
+for the three execution paths and [research_plan.md](research_plan.md) for independent evaluation.
+
 This fixes generation/execution reliability, not visual extraction quality or
 benchmark efficacy. The previous SIS smoke remains unchanged. Development uses
 12 newly authored synthetic cases, no SIS video/question/observation/prediction.

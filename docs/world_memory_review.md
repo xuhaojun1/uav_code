@@ -4,6 +4,13 @@ Reviewed 2026-12-06. This is an implementation review and proposed architecture,
 not a reproduction of any repository's benchmark or a completed 3D UAV mapper.
 External README instructions were treated as source material, not executed.
 
+Implementation update (2026-12-06): the independent [World Memory v1](world_memory_v1.md)
+now implements immutable evidence, stable scene-scoped entities, causal/revision snapshots,
+explicit evidence resolution, deterministic typed artifacts and read-only spatial queries.
+This review's fuller architecture remains a roadmap: automatic code-rule repair, visual
+reprojection gates, camera-history geometry and end-to-end VideoCoS codification are not implemented.
+Current status and repository roles: [project_status.md](project_status.md), [repository_map.md](repository_map.md).
+
 ## Conclusion
 
 **VideoCoS is the closest architectural match to persistent spatial memory.**
@@ -14,7 +21,7 @@ counterexample-triggered refinement. GIF-MCTS is a later option for expensive
 offline candidate search. EdenLive is mainly the renderer/interactive-game side,
 not a video-observation-to-UAV-memory solution.
 
-The current SIS adapter is not this architecture. It chunks video, asks the VLM
+The current SIS adapter is still separate from this new V1 architecture. It chunks video, asks the VLM
 for observations, appends them to SQLite, and generates one query cell for each
 QA (plus bounded repair). This is scheduled by the evaluator, not autonomous
 tool use. `mem.history` generally retrieves all four observation records. The
@@ -110,7 +117,12 @@ sources. This is more than only a video renderer, but it does not infer an
 uncertain world state from our drone observations. First-party code is Apache-2.0;
 some model/workbench components have other, including noncommercial, licenses.
 
-## Proposed UAV adaptation — not yet implemented
+## UAV adaptation — V1 subset implemented, fuller design still proposed
+
+Steps 1–3 and 5 have partial implementations in V1: raw frame journal, entity observations,
+trusted state updater and typed read API. They do not yet include full scene segmentation,
+identity hypotheses, visibility intervals, prediction rules or camera_history.
+Step 4's coding-agent rule repair and isolated acceptance worker remain unimplemented.
 
 Keep the VideoCoS separation, without requiring full Blender meshes initially:
 

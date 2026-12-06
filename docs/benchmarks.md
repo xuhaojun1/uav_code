@@ -1,5 +1,11 @@
 # Benchmark scope and first SIS test
 
+Status update (2026-12-06): the results below are historical SIS v1 smoke results,
+not results for the new [World Memory v1](world_memory_v1.md). The new module has
+222 passing local/remote tests but is not integrated into SIS; no new held-out
+benchmark was run. Current plan and repository roles are in [project_status.md](project_status.md)
+and [research_plan.md](research_plan.md). Preserve the historical scores and version-specific test counts.
+
 The research claim is evaluated in two layers: understanding/memory first,
 closed-loop navigation second. `configs/benchmarks.json` records the relevant
 repositories. The current implementation runs SIS only; UCS and TravelUAV are
