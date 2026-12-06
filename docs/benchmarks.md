@@ -70,6 +70,39 @@ gets <=128. Accordingly this first smoke is not compute-matched: report token
 and latency overhead, and later add a matched-budget reasoning control.
 There is no template or direct-answer fallback hidden in code accuracy.
 
+## Observed first smoke (2026-12-06)
+
+The 26-question video baseline scored **18/26**, versus **11/26** for a
+question/options-only local-model control. The subset is small and its gold
+options are not balanced (A=11, B=5, C=3, D=7); always choosing A also scores
+11/26. These are diagnostics, not paper-reproduction scores.
+
+On the exact same ten memory questions:
+
+| Condition | Correct / scheduled | Invalid programs |
+| --- | --- | --- |
+| Full video | 6/10 | 0 |
+| Last eight sampled frames | 5/10 | 0 |
+| Text memory | 3/10 | 0 |
+| Structured memory | 5/10 | 0 |
+| Code memory | 2/10 | 6 |
+
+All ten structured/code memory-content hashes matched. Six code programs
+remained invalid after one repair (four omitted a memory read, one passed
+records instead of evidence IDs, one referenced an undefined variable).
+Four programs executed; they mainly wrapped a selected letter and cited
+history IDs, without explicit filtering/sorting/composed reasoning. Observation
+extraction produced 40 windows, with two JSON failures retained as raw text.
+Some estimates confused shot changes with drone motion. No code-memory gain
+has been established; fix protocol and event structure on independent
+development data before any larger efficacy test.
+
+Answer-stage mean latency was 5.97 s for full video, 0.99 s for structured
+memory and 2.27 s for code (including repair). The shared memory-build cost
+was an additional 217.74 s across ten videos, not free. Do not claim
+end-to-end speedup from query latency alone. Original AirSim/model services
+remained running, GPU 3 was released, and local/remote CPU tests passed (68).
+
 ## Commands on gpu5114
 
 Use a dedicated environment and the existing model weights. Do not change the
@@ -87,6 +120,11 @@ bash scripts/run_sis_smoke.sh both
 # Or run baseline first, then memory; identical configuration is resumed:
 bash scripts/run_sis_smoke.sh baseline
 bash scripts/run_sis_smoke.sh memory
+
+# Optional question/options-only diagnostic; no images or captions are sent.
+runtime/venv-stable/bin/python -m uav_codemem.benchmarks.sis_text_control \
+  --selection benchmarks/sis/data/smoke_2per_task_seed20261206.jsonl \
+  --out benchmarks/sis/runs/text_only_v01
 ```
 
 The runner saves configuration, adapter hashes, sampled frame indices, raw
