@@ -11,3 +11,4 @@ runs/
 *.sqlite*
 .env
 /benchmarks/
+/third_party/
