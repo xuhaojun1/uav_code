@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav-codemem"
+version = "0.1.0"
+description = "Evidence-backed, executable spatial memory for UAV simulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = ["numpy>=1.24,<3", "Pillow>=10", "msgpack>=1.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+vlm = ["transformers==4.51.3", "accelerate==1.4.0", "safetensors==0.5.3", "huggingface-hub==0.30.2", "fastapi==0.115.12", "uvicorn==0.34.2"]
+download = ["modelscope==1.25.0"]
+
+[project.scripts]
+uav-codemem = "uav_codemem.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["uav_codemem*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
