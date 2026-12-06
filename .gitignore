@@ -10,3 +10,4 @@ models/
 runs/
 *.sqlite*
 .env
+/benchmarks/

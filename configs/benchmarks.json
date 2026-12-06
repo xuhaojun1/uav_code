@@ -1,0 +1,28 @@
+{
+  "scene_understanding": {
+    "repo": "https://github.com/IntelliSensing/Self-in-Space",
+    "commit": "864552e0ba4fe912eb4a24c120b6d233dc223d90",
+    "benchmark": "SIS-Bench",
+    "role": "UAV perception, landmark/action memory, spatial reasoning",
+    "initial_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "mirror": "https://modelscope.cn/datasets/choucisan/SIS-Bench",
+    "mirror_revision": "a7daaaea78a0569ee5bdccccc7ee5ac2ce199edc"
+  },
+  "continual_memory": {
+    "repo": "https://github.com/cocowy1/UCS-Bench",
+    "benchmark": "UCS-Bench",
+    "role": "timestamped long egocentric video spatial memory; not UAV-specific",
+    "status": "planned; not yet run"
+  },
+  "downstream_navigation": {
+    "repo": "https://github.com/prince687028/TravelUAV",
+    "benchmark": "UAV-Need-Help / TravelUAV",
+    "role": "closed-loop UAV target search and navigation",
+    "status": "planned; assistance and target-position access require explicit protocol audit"
+  },
+  "method_reference": {
+    "repo": "https://github.com/NVlabs/SpatialClaw",
+    "role": "code/tool interface design reference, not a UAV benchmark",
+    "note": "no source vendored; upstream noncommercial restrictions apply"
+  }
+}

@@ -19,4 +19,10 @@ python -m venv .venv
 
 已在 gpu5114 完成真实 AirSim + 两个 7B 模型的六步模拟闭环：6 步模型代码、0 模板回退，
 2 次转向/1 次移动 RPC 成功，最终降落成功。3 步 VLM JSON 解析失败并停留，未确认找到目标。
-测试 52 项通过；完整边界和统计见 `docs/verification.md`。
+完整边界和统计见 `docs/verification.md`。
+
+新增两层 benchmark 路线：SIS-Bench 无人机场景理解与记忆、UCS-Bench 长期空间记忆，
+再以 OpenUAV/TravelUAV 验证下游导航。第一版 SIS 适配器支持固定分层小样本、
+官方数据哈希校验、视频 QA 基线和相同事件记忆内容上的结构化/code 配对对照。
+它是离线非米制记忆 smoke，不能当作论文全量复现或导航提升证据。
+运行方法和公平比较边界见 `docs/benchmarks.md`。当前本地测试 68 项通过。
