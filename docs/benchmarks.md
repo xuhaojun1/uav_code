@@ -105,6 +105,13 @@ remained running, GPU 3 was released, and local/remote CPU tests passed (68).
 
 ## Commands on gpu5114
 
+For the code-protocol repair and its independent synthetic checks, see
+[code_protocol.md](code_protocol.md). Historical results above are v1, not v2.
+New runner defaults use a fresh `smoke_protocol_v02` output directory; the old
+selection is regression data, not an unseen efficacy test. `UAV_BENCH_SELECTION`
+can point to a separately frozen selection. No real SIS cases were re-run for
+the protocol development check.
+
 Use a dedicated environment and the existing model weights. Do not change the
 currently running AirSim/vision/code services.
 

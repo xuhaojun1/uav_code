@@ -6,8 +6,10 @@ set -euo pipefail
 UAV_ROOT="${UAV_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 UAV_PY="${UAV_BENCH_PYTHON:-$UAV_ROOT/benchmarks/sis/.venv/bin/python}"
 UAV_RUNTIME_SITE="${UAV_RUNTIME_SITE:-$UAV_ROOT/runtime/venv-stable/lib/python3.11/site-packages}"
-UAV_SELECTION="$UAV_ROOT/benchmarks/sis/data/smoke_2per_task_seed20261206.jsonl"
-UAV_OUTPUT="${UAV_BENCH_OUTPUT:-$UAV_ROOT/benchmarks/sis/runs/smoke_v01}"
+# The old selection is a regression set, not unseen efficacy data. Override it
+# with an independently frozen selection before claiming a new benchmark gain.
+UAV_SELECTION="${UAV_BENCH_SELECTION:-$UAV_ROOT/benchmarks/sis/data/smoke_2per_task_seed20261206.jsonl}"
+UAV_OUTPUT="${UAV_BENCH_OUTPUT:-$UAV_ROOT/benchmarks/sis/runs/smoke_protocol_v02}"
 test -x "$UAV_PY"
 test -f "$UAV_SELECTION"
 test -d "$UAV_RUNTIME_SITE"
