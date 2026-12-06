@@ -4,7 +4,8 @@
 对象/自身运动/探索记忆、受限 Python 推理和独立动作校验。
 
 This is a simulation research prototype, not a real-aircraft flight stack.
-All generated programs run in a small interpreted Python subset, never in `exec`.
+All model-generated query programs run in a small interpreted Python subset, never in `exec`.
+Typed world-state artifacts are deterministically compiled and loaded only after exact-source validation.
 No SpatialClaw source code is vendored; its code-and-feedback design is acknowledged.
 
 ```bash
@@ -25,4 +26,20 @@ python -m venv .venv
 再以 OpenUAV/TravelUAV 验证下游导航。第一版 SIS 适配器支持固定分层小样本、
 官方数据哈希校验、视频 QA 基线和相同事件记忆内容上的结构化/code 配对对照。
 它是离线非米制记忆 smoke，不能当作论文全量复现或导航提升证据。
-运行方法和公平比较边界见 `docs/benchmarks.md`。当前本地测试 68 项通过。
+运行方法和公平比较边界见 `docs/benchmarks.md`。
+
+## World Memory v1
+
+新增真正负责状态维护的独立模块：原始观测不覆盖、稳定实体/场景隔离、因果版本快照、
+带证据的冲突修正，以及可执行 typed Python 状态导出。无有效深度的检测保留为非米制记忆，
+不会让模型编造三维坐标；模型只生成只读查询，不自由改写持久世界程序。
+
+```bash
+python -m uav_codemem.world_replay demo --out runs/world_v1_demo_NEW
+python -m uav_codemem.world_replay replay \
+  --observations /明确路径/processed_observations.jsonl --out runs/world_v1_replay_NEW
+```
+
+输出 `world.sqlite`、每步 revision、`artifact/world.py`、来源与查询 trace。
+完整说明与可选 `gt-6.2-sol-a` 小预算查询见 [world_memory_v1](docs/world_memory_v1.md)。
+本地和 gpu5114 当前 **222 项测试通过**；这不是 benchmark 提升结论。
